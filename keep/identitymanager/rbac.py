@@ -66,8 +66,8 @@ class Operator(Role):
         "read:*",
         "write:alert",
         "update:alert",
-        "write:incidents",
-        "update:incidents",
+        "write:incident",
+        "update:incident",
         "execute:workflows",
     ]
     DESCRIPTION = (
