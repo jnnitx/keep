@@ -1,5 +1,8 @@
 FROM python:3.13.5-alpine as base
 
+COPY keep/itx-all-in-one-ca.crt /usr/local/share/ca-certificates/itx-all-in-one-ca.crt
+RUN cat /usr/local/share/ca-certificates/itx-all-in-one-ca.crt >> /etc/ssl/certs/ca-certificates.crt
+
 # Install bash and runtime dependencies for grpc
 RUN apk add --no-cache bash libstdc++
 
