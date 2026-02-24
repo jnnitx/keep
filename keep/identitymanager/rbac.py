@@ -70,6 +70,7 @@ class Operator(Role):
         "update:incident",
         "execute:workflows",
         "write:workflows",
+        "write:maintenance",
     ]
     DESCRIPTION = (
         "full read permissions, write on alerts and incidents, execute on workflows"
