@@ -20,7 +20,9 @@ from fastapi import HTTPException
 
 class Roles(enum.Enum):
     ADMIN = "admin"
+    MAINTENANCE = "maintenance"
     NOC = "noc"
+    OPERATOR = "operator"
     WEBHOOK = "webhook"
     WORKFLOW_RUNNER = "workflowrunner"
 
@@ -58,10 +60,31 @@ class Noc(Role):
     DESCRIPTION = "read permissions and assign itself to alert"
 
 
+# Operator has read permissions and it can assign itself to alert
+class Operator(Role):
+    SCOPES = [
+        "read:*",
+        "write:alert",
+        "update:alert",
+        "write:incidents",
+        "update:incidents",
+        "execute:workflows",
+    ]
+    DESCRIPTION = (
+        "full read permissions, write on alerts and incidents, execute on workflows"
+    )
+
+
 # Admin has all permissions
 class Admin(Role):
     SCOPES = ["read:*", "write:*", "delete:*", "update:*", "execute:*"]
     DESCRIPTION = "do everything"
+
+
+# Maintenance has write:maintenance permission to write maintenance windows
+class Maintenance(Role):
+    SCOPES = ["write:maintenance"]
+    DESCRIPTION = "write maintenance windows using API keys"
 
 
 # Webhook has write:alert permission to write alerts
@@ -79,8 +102,12 @@ class WorkflowRunner(Role):
 def get_role_by_role_name(role_name: str) -> list[str]:
     if role_name == Roles.ADMIN.value:
         return Admin
+    elif role_name == Roles.MAINTENANCE.value:
+        return Maintenance
     elif role_name == Roles.NOC.value:
         return Noc
+    elif role_name == Roles.OPERATOR.value:
+        return Operator
     elif role_name == Roles.WEBHOOK.value:
         return Webhook
     elif role_name == Roles.WORKFLOW_RUNNER.value:
