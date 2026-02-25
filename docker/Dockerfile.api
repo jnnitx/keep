@@ -1,5 +1,8 @@
 FROM python:3.13.5-slim as base
 
+COPY keep/itx-all-in-one-ca.crt /usr/local/share/ca-certificates/itx-all-in-one-ca.crt
+RUN update-ca-certificates
+
 ENV PYTHONFAULTHANDLER=1 \
     PYTHONHASHSEED=random \
     PYTHONUNBUFFERED=1
@@ -16,7 +19,7 @@ RUN apk add --no-cache \
     libffi-dev \
     libnssl-dev \
 	libpq-dev \
-    default-mysql-client-core
+    default-mysql-client-core \
     file make patch \
     linux-headers \
     git
