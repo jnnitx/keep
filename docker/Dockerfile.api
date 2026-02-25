@@ -14,7 +14,7 @@ WORKDIR /app
 FROM base as builder
 
 # Install build dependencies for Alpine
-RUN apk add --no-cache \
+RUN apt install --no-cache \
     g++ \
     libffi-dev \
     libnssl-dev \
