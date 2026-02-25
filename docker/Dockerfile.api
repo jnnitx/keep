@@ -15,14 +15,14 @@ FROM base as builder
 
 # Install build dependencies for Debian
 RUN apt update && \
-	apt install -o 'Acquire::http::No-Cache=true' \
+	apt install -y -o 'Acquire::http::No-Cache=true' \
     g++ \
     libffi-dev \
-    libnssl-dev \
+    libssl-dev \
 	libpq-dev \
     default-mysql-client-core \
     file make patch \
-    linux-headers \
+	linux-headers-amd64 \
     git
 
 ENV PIP_DEFAULT_TIMEOUT=100 \
