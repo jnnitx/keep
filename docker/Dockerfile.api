@@ -1,19 +1,8 @@
-FROM python:3.13.5-alpine as base
-
-# Install bash and runtime dependencies for grpc
-RUN apk add --no-cache bash libstdc++
+FROM python:3.13.5-slim as base
 
 ENV PYTHONFAULTHANDLER=1 \
     PYTHONHASHSEED=random \
     PYTHONUNBUFFERED=1
-
-# THIS IS FOR DEBUGGING PURPOSES
-# RUN apt-get update && \
-#     apt-get install -y --no-install-recommends \
-#     iproute2 \
-#    net-tools \
-#    procps && \
-#    rm -rf /var/lib/apt/lists/*
 
 RUN addgroup -g 1000 keep && \
     adduser -u 1000 -G keep -s /bin/sh -D keep
@@ -23,14 +12,12 @@ FROM base as builder
 
 # Install build dependencies for Alpine
 RUN apk add --no-cache \
-    gcc \
     g++ \
-    musl-dev \
     libffi-dev \
-    openssl-dev \
-    postgresql-dev \
-    mysql-client \
-    build-base \
+    libnssl-dev \
+	libpq-dev \
+    default-mysql-client-core
+    file make patch \
     linux-headers \
     git
 
