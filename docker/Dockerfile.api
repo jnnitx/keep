@@ -13,8 +13,9 @@ WORKDIR /app
 
 FROM base as builder
 
-# Install build dependencies for Alpine
-RUN apt install --no-cache \
+# Install build dependencies for Debian
+RUN apt update && \
+	apt install -o 'Acquire::http::No-Cache=true' \
     g++ \
     libffi-dev \
     libnssl-dev \
