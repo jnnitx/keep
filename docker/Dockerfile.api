@@ -7,8 +7,8 @@ ENV PYTHONFAULTHANDLER=1 \
     PYTHONHASHSEED=random \
     PYTHONUNBUFFERED=1
 
-RUN addgroup -g 1000 keep && \
-    adduser -u 1000 -G keep -s /bin/sh -D keep
+RUN groupadd -g 1000 keep && \
+	useradd -u 1000 -g 1000 -s /bin/sh keep
 WORKDIR /app
 
 FROM base as builder
